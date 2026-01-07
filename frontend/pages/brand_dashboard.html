@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brand Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* Page wrapper for alignment consistency */
+        .brand-dashboard-page {
+            max-width: 1015px;
+        }
+
+        /* Subtle helper text */
+        .helper-text {
+            font-size: 13px;
+            color: #666;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body onload="loadBrandDashboardPage()">
+
+<header class="topbar">
+    <div class="logo">Click-WaaavvE</div>
+    <div class="user-info">
+        <span id="userRole"></span>
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<nav class="sidebar">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="brands.html">Brands</a>
+    <a href="campaigns.html">Campaigns</a>
+    <a href="upload.html">CSV Upload</a>
+    <a href="brand_dashboard.html" class="active">Brand Dashboard</a>
+    <a href="campaign_dashboard.html">Campaign Dashboard</a>
+    <a href="reports.html">Reports</a>
+    <a href="users.html">Users</a>
+</nav>
+
+<main class="content">
+    <div class="brand-dashboard-page">
+
+        <h2>Brand Dashboard</h2>
+
+        <label><b>Select Brand:</b></label>
+        <select id="brandSelect" onchange="loadBrandMetrics()"></select>
+        <br><br>
+
+        <h3 id="brandTitle"></h3>
+
+        <!-- KPI Cards -->
+        <div class="kpi-container">
+            <div class="kpi-card"><p>Total Impressions</p><h3 id="bImp">-</h3></div>
+            <div class="kpi-card"><p>Total Clicks</p><h3 id="bClicks">-</h3></div>
+            <div class="kpi-card"><p>Total Spend</p><h3 id="bSpend">-</h3></div>
+            <div class="kpi-card"><p>Total Conversions</p><h3 id="bConv">-</h3></div>
+            <div class="kpi-card"><p>CTR %</p><h3 id="bCtr">-</h3></div>
+            <div class="kpi-card"><p>CPC</p><h3 id="bCpc">-</h3></div>
+            <div class="kpi-card"><p>ROI %</p><h3 id="bRoi">-</h3></div>
+        </div>
+
+        <!-- Trend Summary -->
+        <div class="trend-summary center">
+            <span>📈 Impressions up —</span>
+            <span>📊 Clicks changed —</span>
+            <span>💰 Spend changed —</span>
+        </div>
+
+        <!-- Platform Summary -->
+        <h3 style="margin-top:24px;">
+            Platform Summary
+            <span class="helper-text">(Available at campaign level)</span>
+        </h3>
+
+        <div class="platform-grid">
+
+            <div class="platform-card">
+                <h4>Google</h4>
+                <p>Spend <b id="gSpend"></b></p>
+                <p>Clicks <b id="gClicks"></b></p>
+                <p class="helper-text">View detailed split in Campaign Dashboard</p>
+            </div>
+
+            <div class="platform-card">
+                <h4>Meta</h4>
+                <p>Spend <b id="mSpend"></b></p>
+                <p>Clicks <b id="mClicks"></b></p>
+                <p class="helper-text">View detailed split in Campaign Dashboard</p>
+            </div>
+
+            <div class="platform-card">
+                <h4>TikTok</h4>
+                <p>Spend <b id="tSpendP"></b></p>
+                <p>Clicks <b id="tClicksP"></b></p>
+                <p class="helper-text">View detailed split in Campaign Dashboard</p>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<script src="../js/brand_dashboard.js"></script>
+</body>
+</html>

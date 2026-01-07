@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campaigns</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* Page wrapper */
+        .campaigns-page {
+            max-width: 1015px;
+        }
+
+        /* CARD VIEW */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .campaign-card {
+            background: #fff;
+            padding: 14px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .campaign-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .card-header h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .badge {
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 3px 8px;
+            font-size: 12px;
+            border-radius: 12px;
+        }
+
+        .card-body {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .card-body .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .card-body .row span:first-child {
+            color: #888;
+        }
+
+        .card-footer.minimal {
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .budget {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .actions button {
+            font-size: 12px;
+            padding: 4px 8px;
+        }
+
+        /* Controls */
+        .campaigns-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .campaign-actions {
+            display: flex;
+            background-color: #f3f4f8;
+            gap: 8px;
+        }
+
+        /* Slide panel */
+        .slide-panel {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            justify-content: center;
+            align-items: center;
+            z-index: 1100;
+        }
+
+        .slide-panel.open {
+            display: flex;
+        }
+
+        .slide-panel > div {
+            background: #fff;
+            padding: 18px;
+            border-radius: 8px;
+            width: 420px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+    </style>
+</head>
+
+<body onload="loadCampaigns()">
+
+<header class="topbar">
+    <div class="logo">Click-WaaavvE</div>
+    <div class="user-info">
+        <span id="userRole"></span>
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<nav class="sidebar">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="brands.html">Brands</a>
+    <a href="campaigns.html" class="active">Campaigns</a>
+    <a href="upload.html">CSV Upload</a>
+    <a href="brand_dashboard.html">Brand Dashboard</a>
+    <a href="campaign_dashboard.html">Campaign Dashboard</a>
+    <a href="reports.html">Reports</a>
+    <a href="users.html">Users</a>
+</nav>
+
+<main class="content">
+    <div class="campaigns-page">
+
+        <h2>Campaigns</h2>
+
+        <!-- Controls -->
+        <div class="campaigns-controls">
+
+            <!-- Filters -->
+            <div class="filters">
+                <input type="text" id="campaignSearch"
+                       placeholder="Search campaign..."
+                       onkeyup="applyFilters()" class="searchBox">
+
+                <select id="filterBrand" onchange="applyFilters()" class="filterSelect">
+                    <option value="">All Brands</option>
+                </select>
+
+                <select id="filterPlatform" onchange="applyFilters()" class="filterSelect">
+                    <option value="">All Platforms</option>
+                    <option value="google">Google</option>
+                    <option value="meta">Meta</option>
+                    <option value="tiktok">TikTok</option>
+                </select>
+            </div>
+
+            <!-- Actions -->
+            <div class="campaign-actions">
+                <button onclick="setView('cards')">🧩 Card View</button>
+                <button onclick="setView('table')">📋 Table View</button>
+                <button id="btnAddCampaign" onclick="showAddModal()">+ Add Campaign</button>
+            </div>
+
+        </div>
+
+        <!-- CARD VIEW -->
+        <div id="campaignCards" class="card-grid"></div>
+
+        <!-- TABLE VIEW -->
+        <table id="campaignTable" style="display:none;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Brand</th>
+                    <th>Platform</th>
+                    <th>Budget</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="campaignTableBody"></tbody>
+        </table>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="empty-state" style="display:none;">
+            <h3>No campaigns found</h3>
+            <p>Try adjusting filters or add a new campaign.</p>
+        </div>
+
+    </div>
+</main>
+
+<!-- ADD MODAL -->
+<div id="campaignModal" class="modal">
+    <div class="modal-content">
+        <h3>Add Campaign</h3>
+        <input id="campName" placeholder="Name">
+        <select id="brandSelect"></select>
+        <select id="platformSelect">
+            <option value="google">Google</option>
+            <option value="meta">Meta</option>
+            <option value="tiktok">TikTok</option>
+        </select>
+        <input id="campBudget" type="number" placeholder="Budget">
+        <input id="campStart" type="date">
+        <input id="campEnd" type="date">
+        <button onclick="submitCampaign()">Save</button>
+        <button onclick="closeAddModal()">Cancel</button>
+    </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editCampaignModal" class="modal">
+    <div class="modal-content">
+        <h3>Edit Campaign</h3>
+        <input id="editCampName">
+        <select id="editBrandSelect"></select>
+        <select id="editPlatformSelect">
+            <option value="google">Google</option>
+            <option value="meta">Meta</option>
+            <option value="tiktok">TikTok</option>
+        </select>
+        <input id="editCampBudget" type="number">
+        <input id="editCampStart" type="date">
+        <input id="editCampEnd" type="date">
+        <button onclick="saveCampaignEdit()">Save</button>
+        <button onclick="closeEditModal()">Cancel</button>
+    </div>
+</div>
+
+<!-- DETAILS PANEL -->
+<div id="campaignDetailsPanel" class="slide-panel" onclick="closeCampaignDetails()">
+    <div onclick="event.stopPropagation()">
+        <h3 id="detailsTitle">Campaign Details</h3>
+        <p><strong>Name:</strong> <span id="d_name"></span></p>
+        <p><strong>Brand:</strong> <span id="d_brand"></span></p>
+        <p><strong>Platform:</strong> <span id="d_platform"></span></p>
+        <p><strong>Status:</strong> <span id="d_status">Active</span></p>
+        <p><strong>Budget:</strong> ₹<span id="d_budget"></span></p>
+        <p><strong>Start Date:</strong> <span id="d_start"></span></p>
+        <p><strong>End Date:</strong> <span id="d_end"></span></p>
+        <p><strong>Created At:</strong> <span id="d_created"></span></p>
+        <button onclick="closeCampaignDetails()">Close</button>
+    </div>
+</div>
+
+<div id="toastBox" class="toast-container"></div>
+<script src="../js/campaigns.js"></script>
+
+</body>
+</html>

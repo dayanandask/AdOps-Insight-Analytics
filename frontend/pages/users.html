@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Users - Role Management</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    /* =========================
+       Page Layout
+    ========================= */
+
+    .users-page {
+      max-width: 1000px;
+    }
+
+    /* =========================
+       Header Controls
+    ========================= */
+
+    .users-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .users-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .small-muted {
+      color: #666;
+      font-size: 13px;
+    }
+
+    /* =========================
+       Buttons
+    ========================= */
+
+    .primary-btn {
+      background: #1976d2;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      background: #f3f4f6;
+      border: 1px solid #ccc;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .save-btn {
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      background: #1976d2;
+      color: #fff;
+    }
+
+    .save-btn[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* =========================
+       Table
+    ========================= */
+
+    .users-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .users-table th,
+    .users-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    .role-select {
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    /* =========================
+       Modal
+    ========================= */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 20px 22px;
+      border-radius: 10px;
+      width: 360px;
+      max-width: 90%;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    /* =========================
+       Toast
+    ========================= */
+
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 10000;
+    }
+
+    .toast {
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #fff;
+      background: #28a745;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .toast-error {
+      background: #dc3545;
+    }
+
+    .delete-btn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 13px;
+    cursor: pointer;
+    margin-left: 6px;
+    }
+
+    .delete-btn:hover {
+        background: #fecaca;
+    }
+
+  </style>
+</head>
+
+<body onload="loadUsersPage()">
+
+<!-- Top Bar -->
+<header class="topbar">
+  <div class="logo">Click-WaaavvE</div>
+  <div class="user-info">
+    <span id="userRole"></span>
+    <button onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="brands.html">Brands</a>
+  <a href="campaigns.html">Campaigns</a>
+  <a href="upload.html">CSV Upload</a>
+  <a href="brand_dashboard.html">Brand Dashboard</a>
+  <a href="campaign_dashboard.html">Campaign Dashboard</a>
+  <a href="reports.html">Reports</a>
+  <a href="users.html" class="active">Users</a>
+</nav>
+
+<!-- Main Content -->
+<main class="content">
+  <div class="users-page">
+
+    <h2>Users — Role Management</h2>
+
+    <!-- Controls -->
+    <div class="users-controls">
+      <div class="small-muted">
+        Users list is visible to all. Only Admins can change roles.
+      </div>
+
+      <div class="users-actions">
+        <button class="secondary-btn" onclick="loadUsersPage()">⟳ Refresh</button>
+        <button class="primary-btn" onclick="openAddUserModal()">＋ Add User</button>
+      </div>
+    </div>
+
+    <!-- Users Table -->
+    <table class="users-table" id="usersTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name / Email</th>
+          <th>Current Role</th>
+          <th>Assign Role</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="usersTableBody"></tbody>
+    </table>
+
+  </div>
+</main>
+
+<!-- Add User Modal -->
+<div id="addUserModal" class="modal">
+  <div class="modal-content">
+    <h3>Create New User</h3>
+
+    <input id="regUsername" placeholder="Username">
+    <input id="regEmail" placeholder="Email">
+    <input id="regPassword" type="password" placeholder="Temporary Password">
+
+    <select id="regRole">
+      <option value="admin">ADMIN</option>
+      <option value="manager">MANAGER</option>
+      <option value="analyst">ANALYST</option>
+      <option value="executive">EXECUTIVE</option>
+    </select>
+
+    <div style="margin-top:12px; display:flex; gap:8px;">
+      <button class="save-btn" onclick="registerUser()">Create</button>
+      <button onclick="closeAddUserModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastBox" class="toast-container"></div>
+
+<script src="../js/users.js?v=20251212"></script>
+
+</body>
+</html>

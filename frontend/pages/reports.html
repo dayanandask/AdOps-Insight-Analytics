@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports — Ad Ops Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+      /* Page wrapper */
+      .reports-page {
+        max-width: 1015px;
+      }
+
+      /* Small, safe page-level styles for reports (non-destructive) */
+      .report-box {
+        background: #fff;
+        padding: 16px;
+        border-radius: 8px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+        margin-bottom: 18px;
+      }
+      .report-actions {
+        display:flex;
+        gap:10px;
+        margin-top:12px;
+        align-items:center;
+      }
+      .btn {
+        padding:8px 12px;
+        border-radius:6px;
+        border:none;
+        cursor:pointer;
+        background:#1976d2;
+        color:#fff;
+      }
+      .btn:disabled { opacity:0.6; cursor:not-allowed; }
+
+      /* Loader overlay */
+      .loader-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.35);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+      .loader-box {
+        background: #fff;
+        padding: 18px 20px;
+        border-radius: 8px;
+        display:flex;
+        gap:12px;
+        align-items:center;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        font-family: sans-serif;
+      }
+      .spinner {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 4px solid #eee;
+        border-top-color: #1976d2;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+
+<body onload="loadReportsPage()">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="logo">Click-WaaavvE</div>
+        <div class="user-info">
+            <span id="userRole"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="brands.html">Brands</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="upload.html">CSV Upload</a>
+        <a href="brand_dashboard.html">Brand Dashboard</a>
+        <a href="campaign_dashboard.html">Campaign Dashboard</a>
+        <a href="reports.html" class="active">Reports</a>
+        <a href="users.html">Users</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+      <div class="reports-page">
+
+        <h2>📊 Reports</h2>
+
+        <!-- Brand Report Section -->
+        <div class="report-box">
+            <h3>Brand Report</h3>
+
+            <label>Select Brand:</label>
+            <select id="brandSelector">
+                <option value="">-- Choose Brand --</option>
+            </select>
+
+            <div class="report-actions">
+                <button id="brandPdfBtn" class="btn" onclick="downloadBrandReport('pdf')">
+                    📄 Download PDF
+                </button>
+                <button id="brandXlsxBtn" class="btn" onclick="downloadBrandReport('xlsx')">
+                    📘 Download Excel
+                </button>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <!-- Campaign Report Section -->
+        <div class="report-box">
+            <h3>Campaign Report</h3>
+
+            <label>Select Campaign:</label>
+            <select id="campaignSelector">
+                <option value="">-- Choose Campaign --</option>
+            </select>
+
+            <div class="report-actions">
+                <button id="campaignPdfBtn" class="btn" onclick="downloadCampaignReport('pdf')">
+                    📄 Download PDF
+                </button>
+                <button id="campaignXlsxBtn" class="btn" onclick="downloadCampaignReport('xlsx')">
+                    📘 Download Excel
+                </button>
+            </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Loader -->
+    <div id="globalLoader" class="loader-overlay">
+      <div class="loader-box">
+        <div class="spinner"></div>
+        <div>Generating report — please wait...</div>
+      </div>
+    </div>
+
+    <div id="toastBox" class="toast-container"></div>
+
+    <script src="../js/reports.js?v=20251211"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Upload</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* Page wrapper for alignment consistency */
+        .upload-page {
+            max-width: 1015px;
+        }
+    </style>
+</head>
+
+<body onload="loadUploadPage()">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="logo">Click-WaaavvE</div>
+        <div class="user-info">
+            <span id="userRole"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="brands.html">Brands</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="upload.html" class="active">CSV Upload</a>
+        <a href="brand_dashboard.html">Brand Dashboard</a>
+        <a href="campaign_dashboard.html">Campaign Dashboard</a>
+        <a href="reports.html">Reports</a>
+        <a href="users.html">Users</a>
+    </nav>
+
+    <!-- Main content -->
+    <main class="content">
+        <div class="upload-page">
+
+            <h2>CSV Upload</h2>
+
+            <div class="upload-card">
+
+                <div class="form-group">
+                    <label>Select Campaign</label>
+                    <select id="campaignSelect"></select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Platform</label>
+                    <select id="platformSelect">
+                        <option value="google">Google</option>
+                        <option value="meta">Meta</option>
+                        <option value="tiktok">TikTok</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload CSV File</label>
+
+                    <div id="dropZone" class="drop-zone">
+                        <p>Drag & drop CSV here or click to browse</p>
+                        <small>
+                            CSV should contain:
+                            <b>date, impressions, clicks, spend</b>
+                        </small>
+                        <input type="file" id="csvFileInput" accept=".csv" hidden>
+                    </div>
+
+                    <p id="fileName" class="file-name"></p>
+                </div>
+
+                <button class="primary-btn" onclick="uploadCSV()">
+                    Upload CSV
+                </button>
+
+                <p id="uploadStatus" class="status-text"></p>
+
+            </div>
+
+        </div>
+    </main>
+
+<script src="../js/upload.js"></script>
+</body>
+</html>

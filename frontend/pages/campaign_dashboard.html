@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campaign Dashboard</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
+
+    <style>
+        /* Page wrapper for alignment consistency */
+        .campaign-dashboard-page {
+            max-width: 1015px;
+        }
+    </style>
+</head>
+
+<body onload="loadCampaignDashboardPage()">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="logo">Click-WaaavvE</div>
+        <div class="user-info">
+            <span id="userRole"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="brands.html">Brands</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="upload.html">CSV Upload</a>
+        <a href="brand_dashboard.html">Brand Dashboard</a>
+        <a href="campaign_dashboard.html" class="active">Campaign Dashboard</a>
+        <a href="reports.html">Reports</a>
+        <a href="users.html">Users</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="campaign-dashboard-page">
+
+            <h2>Campaign Dashboard</h2>
+
+            <!-- Campaign selector -->
+            <div style="margin-bottom: 16px;">
+                <label><b>Select Campaign:&nbsp;</b></label>
+                <select id="campaignSelect" onchange="loadCampaignMetrics()"></select>
+            </div>
+
+            <!-- Campaign title -->
+            <h3 id="campaignTitle">-</h3>
+            <p id="campaignBrand"
+               style="margin-bottom: 24px; font-weight: 500; color: #555;">
+                Brand: -
+            </p>
+
+            <!-- Overall KPI cards -->
+            <div class="kpi-container">
+                <div class="kpi-card"><p>Total Impressions</p><h3 id="cImp">-</h3></div>
+                <div class="kpi-card"><p>Total Clicks</p><h3 id="cClicks">-</h3></div>
+                <div class="kpi-card"><p>Total Spend</p><h3 id="cSpend">-</h3></div>
+                <div class="kpi-card"><p>Total Conversions</p><h3 id="cConv">-</h3></div>
+                <div class="kpi-card"><p>Overall CTR %</p><h3 id="cCtr">-</h3></div>
+                <div class="kpi-card"><p>Overall CPC</p><h3 id="cCpc">-</h3></div>
+                <div class="kpi-card"><p>Overall ROI %</p><h3 id="cRoi">-</h3></div>
+            </div>
+
+            <!-- Platform cards -->
+            <h3 style="margin-top: 32px;">Performance by Platform</h3>
+            <div id="platformCards" class="platform-cards-container">
+                <!-- JS will inject cards here -->
+            </div>
+
+            <!-- Chart -->
+            <h3 style="margin-top: 32px;">Clicks by Platform</h3>
+            <div class="chart-container">
+                <canvas id="clicksChart" width="450" height="320"></canvas>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="/frontend/js/campaign_dashboard.js"></script>
+</body>
+</html>

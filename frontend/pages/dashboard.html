@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ad Ops Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .dashboard-page {
+            max-width: 1015px;
+        }
+
+    </style>
+</head>
+
+<body onload="loadDashboard()">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="logo">Click-WaaavvE</div>
+        <div class="user-info">
+            <span id="userRole"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="brands.html">Brands</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="upload.html">CSV Upload</a>
+        <a href="brand_dashboard.html">Brand Dashboard</a>
+        <a href="campaign_dashboard.html">Campaign Dashboard</a>
+        <a href="reports.html">Reports</a>
+        <a href="users.html">Users</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="dashboard-page">
+
+            <div class="dashboard-header">
+                <h2>Welcome back 👋</h2>
+                <p id="roleMessage" class="muted-text"></p>
+            </div>
+
+
+            <!-- KPI Cards -->
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <p>Total Brands</p>
+                    <h3 id="kpiBrands">-</h3>
+                </div>
+
+                <div class="kpi-card">
+                    <p>Total Campaigns</p>
+                    <h3 id="kpiCampaigns">-</h3>
+                </div>
+
+                <div class="kpi-card">
+                    <p>Total Spend</p>
+                    <h3 id="kpiSpend">-</h3>
+                </div>
+
+                <div class="kpi-card">
+                    <p>Total Clicks</p>
+                    <h3 id="kpiClicks">-</h3>
+                </div>
+            </div>
+            
+            <!-- Quick Insights -->
+            <div class="quick-insights">
+                <h4>📌 Quick Insights</h4>
+                <ul id="quickInsights"></ul>
+            </div>
+            
+
+            <!-- Dashboard actionss -->
+            <div class="dashboard-actions">
+                <a href="campaigns.html" class="action-card">➕ Add Campaign</a>
+                <a href="upload.html" class="action-card">📤 Upload CSV</a>
+                <a href="brand_dashboard.html" class="action-card">📊 Brand Dashboard</a>
+                <a href="reports.html" class="action-card">📄 Generate Reports</a>
+
+                <a href="users.html" class="action-card admin-only" id="usersShortcut">
+                    👤 Manage Users
+                </a>
+            </div>
+
+
+        </div>
+    </main>
+
+<div id="toastBox" class="toast-container"></div>
+
+
+<script src="../js/dashboard.js?v=5"></script>
+
+</body>
+</html>

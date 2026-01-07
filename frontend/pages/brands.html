@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Brands</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* Page wrapper */
+        .brands-page {
+            max-width: 1015px;
+        }
+
+        /* Controls */
+        .brands-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        /* Brand grid */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .brand-card {
+            background: #fff;
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .brand-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .brand-actions button {
+            font-size: 13px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 16px;
+            width: 360px;
+            border-radius: 8px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 10000;
+        }
+
+        .toast {
+            margin-top: 6px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: #28a745;
+            color: #fff;
+        }
+
+        .toast-error {
+            background: #dc3545;
+        }
+    </style>
+</head>
+
+<body onload="loadBrands()">
+
+<header class="topbar">
+    <div class="logo">Click-WaaavvE</div>
+    <div class="user-info">
+        <span id="userRole"></span>
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<nav class="sidebar">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="brands.html" class="active">Brands</a>
+    <a href="campaigns.html">Campaigns</a>
+    <a href="upload.html">CSV Upload</a>
+    <a href="brand_dashboard.html">Brand Dashboard</a>
+    <a href="campaign_dashboard.html">Campaign Dashboard</a>
+    <a href="reports.html">Reports</a>
+    <a href="users.html">Users</a>
+</nav>
+
+<main class="content">
+    <div class="brands-page">
+
+        <h2>Brands</h2>
+
+        <!-- Controls -->
+        <div class="brands-controls">
+            <input
+                type="text"
+                id="brandSearch"
+                placeholder="Search brand..."
+                onkeyup="filterBrands()">
+
+            <button id="btnAddBrand" onclick="showAddBrandModal()">
+                + Add Brand
+            </button>
+        </div>
+
+        <!-- Brand Grid -->
+        <div id="brandGrid" class="brand-grid"></div>
+
+    </div>
+</main>
+
+<!-- Add Brand Modal -->
+<div id="brandModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Add Brand</h3>
+            <button onclick="closeAddBrandModal()">✕</button>
+        </div>
+
+        <input id="brandNameInput" type="text" placeholder="Brand name">
+        <br><br>
+        <button onclick="submitBrand()">Create</button>
+    </div>
+</div>
+
+<div id="toastBox" class="toast-container"></div>
+
+<script src="../js/brands.js"></script>
+</body>
+</html>
